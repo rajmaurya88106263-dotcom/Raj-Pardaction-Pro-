@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Raj Pro Pardaction</title>
+
+<style>
+/* ===== BASIC ===== */
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:#020617;
+  color:#ffffff;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:#020617;
+  padding:15px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  color:#00ffcc;
+  border-bottom:1px solid #0f172a;
+}
+
+/* ===== CONTROLS ===== */
+.controls{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  padding:10px;
+}
+.controls button{
+  padding:10px 18px;
+  border:none;
+  border-radius:6px;
+  background:#00ffcc;
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard{
+  display:flex;
+  gap:12px;
+  padding:12px;
+}
+.card{
+  flex:1;
+  background:#020617;
+  border:1px solid #0f172a;
+  border-radius:10px;
+  padding:15px;
+  text-align:center;
+}
+
+/* ===== SIGNAL COLORS ===== */
+.green{ color:#22c55e; }
+.red{ color:#ef4444; }
+.skip{ color:#facc15; }
+
+/* ===== AVIATOR TEXT ===== */
+.big{
+  font-size:22px;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+/* ===== LIVE VIEW ===== */
+.container{
+  display:flex;
+  height:50vh;
+}
+iframe{
+  width:50%;
+  border:none;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:8px;
+  font-size:12px;
+  color:#94a3b8;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .dashboard{ flex-direction:column; }
+  .container{ flex-direction:column; }
+  iframe{ width:100%; height:50%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+🔥 Raj Pro Pardaction – Aviator Prediction Dashboard
+</header>
+
+<!-- ===== BUTTONS ===== -->
+<div class="controls">
+  <button onclick="openExternal()">Activate External Site</button>
+  <button onclick="location.reload()">Reload</button>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="dashboard">
+
+  <!-- AVIATOR PANEL -->
+  <div class="card">
+    <h3>🛩️ Aviator Estimate</h3>
+    <div id="clock"></div>
+
+    <div id="waitTime" class="big">Next Chance: -- min</div>
+    <div id="xRange" class="big">Expected X: --</div>
+
+    <div id="risk" class="skip big">Analyzing...</div>
+    <small>Estimate only • Not guaranteed</small>
+  </div>
+
+  <!-- STRATEGY PANEL -->
+  <div class="card">
+    <h3>📊 Strategy Tip</h3>
+    <p>
+      ✔️ 2–3 round observe karo<br>
+      ✔️ Low X pe exit lo<br>
+      ❌ Over-confidence avoid
+    </p>
+    <small>Risk control recommended</small>
+  </div>
+
+</div>
+
+<!-- ===== LIVE COMPARISON ===== -->
+<div class="container">
+  <iframe src="https://bdgby.com/#/main"></iframe>
+  <iframe src="https://www.bdggamehack.site/"></iframe>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+⚠️ Prediction indicator only – real future guarantee nahi
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+/* CLOCK */
+function updateClock(){
+  document.getElementById("clock").innerText =
+    "Time: " + new Date().toLocaleTimeString();
+}
+setInterval(updateClock,1000);
+
+/* AVIATOR ESTIMATE LOGIC */
+function aviatorEstimate(){
+  const sec = new Date().getSeconds();
+
+  let min, x, text, cls;
+
+  if(sec >= 0 && sec < 20){
+    min = 1;
+    x = "1.5x – 2.0x";
+    text = "LOW RISK ZONE";
+    cls = "green";
+  }
+  else if(sec >= 20 && sec < 40){
+    min = 2;
+    x = "2.0x – 3.0x";
+    text = "MEDIUM RISK";
+    cls = "skip";
+  }
+  else{
+    min = 3;
+    x = "3.0x +";
+    text = "HIGH RISK – SKIP";
+    cls = "red";
+  }
+
+  document.getElementById("waitTime").innerText =
+    "Next Chance: " + min + " minute";
+
+  document.getElementById("xRange").innerText =
+    "Expected X: " + x;
+
+  const risk = document.getElementById("risk");
+  risk.innerText = text;
+  risk.className = cls + " big";
+}
+
+setInterval(aviatorEstimate,1000);
+
+/* EXTERNAL OPEN */
+function openExternal(){
+  window.open("https://www.bdggamehack.site/","_blank");
+}
+</script>
+
+</body>
+</html>
